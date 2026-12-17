@@ -1,0 +1,52 @@
+{
+  "id": "dairy-production",
+  "titleAr": "إنتاج وإدارة الألبان",
+  "titleEn": "Dairy Production and Management",
+  "institution": "Penn State University",
+  "category": "الألبان وتغذية المجترات",
+  "description": "المرجع العلمي والعملي المبسّط لإدارة وتغذية وتناسل وصحة واقتصاديات وبيئة مزارع الألبان، مصمم للمذاكرة السريعة والتطبيق الميداني في المزرعة.",
+  "icon": "Milk",
+  "accentColor": "#065f46",
+  "modules": [
+    {
+      "id": "module-04",
+      "number": 4,
+      "titleAr": "تغذية الأبقار الحلابة",
+      "titleEn": "Dairy Nutrition & Lactating Cows",
+      "file": "module-04.json",
+      "estimatedMinutes": 25
+    },
+    {
+      "id": "module-05",
+      "number": 5,
+      "titleAr": "رعاية وتغذية العجول والعجلات والأبقار الجافة",
+      "titleEn": "Calves, Heifers & Dry Cows Management",
+      "file": "module-05.json",
+      "estimatedMinutes": 25
+    },
+    {
+      "id": "module-06",
+      "number": 6,
+      "titleAr": "التناسل وإدارة الخصوبة في أبقار الألبان",
+      "titleEn": "Dairy Cattle Reproduction & Fertility",
+      "file": "module-06.json",
+      "estimatedMinutes": 30
+    },
+    {
+      "id": "module-07",
+      "number": 7,
+      "titleAr": "صحة القطيع، الولادة، التهاب الضرع وجودة اللبن الكاملة",
+      "titleEn": "Herd Health, Calving, Mastitis & Full Milk Quality",
+      "file": "module-07.json",
+      "estimatedMinutes": 42
+    },
+    {
+      "id": "module-08",
+      "number": 8,
+      "titleAr": "إدارة واقتصاديات المزرعة، تسويق اللبن، والبيئة",
+      "titleEn": "Farm Management, Economics, Markets & Environment",
+      "file": "module-08.json",
+      "estimatedMinutes": 35
+    }
+  ]
+}

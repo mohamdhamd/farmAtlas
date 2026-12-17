@@ -1,0 +1,250 @@
+@import 'katex/dist/katex.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme='light'] {
+  --bg-canvas: #f8f9fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --text-primary: #111827;
+  --text-muted: #4b5563;
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --accent: #065f46;
+  --accent-hover: #047857;
+  --accent-soft: rgba(6, 95, 70, 0.08);
+  --accent-ink: #065f46;
+}
+
+/* Warm Paper / Sepia mode for comfortable night & long study sessions (WCAG AA >= 4.5:1) */
+:root[data-theme='sepia'] {
+  --bg-canvas: #f5efe6;
+  --bg-surface: #fbf7f0;
+  --bg-elevated: #fbf7f0;
+  --text-primary: #2c221b;
+  --text-muted: #635344;
+  --border-hairline: rgba(92, 68, 43, 0.14);
+  --accent: #065f46;
+  --accent-hover: #047857;
+  --accent-soft: rgba(6, 95, 70, 0.1);
+  --accent-ink: #065f46;
+}
+
+.dark,
+:root[data-theme='dark'] {
+  --bg-canvas: #0b0d11;
+  --bg-surface: #12151c;
+  --bg-elevated: #1a1e28;
+  --text-primary: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --accent-ink: #34d399;
+}
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: 0;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  /* Crisp accessible focus ring */
+  :where(a, button, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Ensure KaTeX formulas always render strictly LTR inside RTL Arabic prose */
+  .katex,
+  .katex-display {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .katex-display {
+    margin: 0 !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0;
+  }
+}
+
+/* Motion discipline: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-in {
+  animation: sheetIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 160ms ease-out both;
+}
+
+/* Subtle hair-thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Reading typography scale (minimum 16px body on mobile, 1.8 line-height) */
+.reading-normal {
+  --reading-body: 1rem;
+  --reading-leading: 1.8;
+  --reading-h2: 1.375rem;
+  --reading-h3: 1.125rem;
+}
+
+.reading-large {
+  --reading-body: 1.15rem;
+  --reading-leading: 1.85;
+  --reading-h2: 1.55rem;
+  --reading-h3: 1.25rem;
+}
+
+.reading-prose-body {
+  font-size: var(--reading-body);
+  line-height: var(--reading-leading);
+  letter-spacing: 0;
+}
+
+.reading-prose-h2 {
+  font-size: var(--reading-h2);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.reading-prose-h3 {
+  font-size: var(--reading-h3);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+/* Clean Print / PDF Stylesheet */
+@media print {
+  :root,
+  :root[data-theme='dark'],
+  :root[data-theme='sepia'],
+  .dark {
+    --bg-canvas: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --bg-elevated: #ffffff !important;
+    --text-primary: #111827 !important;
+    --text-muted: #374151 !important;
+    --border-hairline: rgba(17, 24, 39, 0.18) !important;
+    --accent: #065f46 !important;
+    --accent-soft: #f3f4f6 !important;
+    --accent-ink: #065f46 !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  article,
+  .max-w-\[68ch\],
+  .max-w-4xl {
+    max-width: 100% !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  table,
+  aside,
+  figure,
+  .katex-display {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}

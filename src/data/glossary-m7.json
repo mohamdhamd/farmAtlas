@@ -1,0 +1,72 @@
+[
+  {
+    "term": "Biosecurity",
+    "fullEn": "Farm Biosecurity",
+    "titleAr": "الأمن الحيوي",
+    "shortAr": "إجراءات إدارية لمنع دخول الميكروبات والأمراض المعدية من خارج المزرعة.",
+    "category": "إدارة ورعاية"
+  },
+  {
+    "term": "Biocontainment",
+    "fullEn": "Biocontainment",
+    "titleAr": "الاحتواء الحيوي",
+    "shortAr": "إجراءات لمنع انتشار المرض داخل المزرعة نفسها بين الحظائر أو الحيوانات.",
+    "category": "إدارة ورعاية"
+  },
+  {
+    "term": "Dystocia",
+    "fullEn": "Dystocia (Difficult Calving)",
+    "titleAr": "عسر الولادة",
+    "shortAr": "صعوبة أو تأخر الولادة بسبب وضع خاطئ للجنين أو كبر حجمه أو التواء الرحم، وتُقيّم بدرجة Dystocia Score.",
+    "category": "إدارة ورعاية"
+  },
+  {
+    "term": "Milk Fever",
+    "fullEn": "Hypocalcemia / Milk Fever",
+    "titleAr": "حمى اللبن (نقص الكالسيوم)",
+    "shortAr": "انخفاض حاد في كالسيوم الدم حول الولادة (< 8.0 mg/dL تحت الإكلينيكي) يسبب رقاداً ويفتح الباب لأمراض أخرى.",
+    "category": "إدارة ورعاية"
+  },
+  {
+    "term": "Transfaunation",
+    "fullEn": "Rumen Fluid Transfaunation",
+    "titleAr": "نقل عصارة الكرش",
+    "shortAr": "نقل سائل كرش غني بالبكتيريا النافعة من بقرة سليمة لبقرة مريضة عبر ليّ فموي لتنشيط الهضم والشهية.",
+    "category": "هضم وطاقة"
+  },
+  {
+    "term": "Withdrawal Time",
+    "fullEn": "Drug Withdrawal Period",
+    "titleAr": "فترة سحب الدواء",
+    "shortAr": "المدة الزمنية بعد آخر جرعة دواء حتى يصبح اللبن أو اللحم خالياً من المتبقيات الدوائية وآمناً للاستهلاك.",
+    "category": "إدارة ورعاية"
+  },
+  {
+    "term": "Mastitis",
+    "fullEn": "Bovine Mastitis",
+    "titleAr": "التهاب الضرع",
+    "shortAr": "التهاب ربع أو أكثر من الضرع (إكلينيكي أو تحت إكلينيكي أو مزمن)، وهو أغلى مرض اقتصادي في مزارع الألبان.",
+    "category": "إدارة ورعاية"
+  },
+  {
+    "term": "SCC",
+    "fullEn": "Somatic Cell Count",
+    "titleAr": "عد الخلايا الجسدية",
+    "shortAr": "عدد كرات الدم البيضاء في مل اللبن؛ أقل من 200 ألف = ضرع سليم، وارتفاعها يدل على التهاب ضرع ويفسد جودة اللبن.",
+    "category": "معادلات ومقاييس"
+  },
+  {
+    "term": "CMT",
+    "fullEn": "California Mastitis Test",
+    "titleAr": "اختبار كاليفورنيا للضرع",
+    "shortAr": "اختبار مزرعي سريع وبسيط بجانب البقرة للكشف المبكر عن التهاب الضرع تحت الإكلينيكي.",
+    "category": "معادلات ومقاييس"
+  },
+  {
+    "term": "PMO",
+    "fullEn": "Pasteurized Milk Ordinance",
+    "titleAr": "لائحة اللبن المبستر الأمريكية",
+    "shortAr": "المرجع الفيدرالي الأمريكي (FDA) لمواصفات ومعايير إنتاج وتداول اللبن الخام والمبستر من الدرجة A.",
+    "category": "معادلات ومقاييس"
+  }
+]

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#065f46"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" stroke="#34d399" stroke-opacity="0.28" stroke-width="8"/>
+  <!-- Stylized open atlas book -->
+  <path d="M116 334C116 318 129 305 145 305H238C248 305 256 313 256 323V378C256 368 248 360 238 360H145C129 360 116 348 116 334Z" fill="#ecfdf5" fill-opacity="0.95"/>
+  <path d="M396 334C396 318 383 305 367 305H274C264 305 256 313 256 323V378C256 368 264 360 274 360H367C383 360 396 348 396 334Z" fill="#d1fae5" fill-opacity="0.95"/>
+  <path d="M132 284C132 271 143 260 156 260H234C246 260 256 270 256 282V312C256 300 246 290 234 290H156C143 290 132 288 132 284Z" fill="#a7f3d0" fill-opacity="0.5"/>
+  <path d="M380 284C380 271 369 260 356 260H278C266 260 256 270 256 282V312C256 300 266 290 278 290H356C369 290 380 288 380 284Z" fill="#a7f3d0" fill-opacity="0.5"/>
+  <!-- Sprout / Leaf rising from the atlas -->
+  <path d="M256 296V174" stroke="#ecfdf5" stroke-width="18" stroke-linecap="round"/>
+  <path d="M256 226C256 164 308 122 368 128C366 190 320 234 256 226Z" fill="#34d399"/>
+  <path d="M256 250C256 198 212 160 158 166C162 218 202 256 256 250Z" fill="#ecfdf5"/>
+</svg>
