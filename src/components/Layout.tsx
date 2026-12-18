@@ -7,6 +7,7 @@ import { SearchModal } from './SearchModal';
 import { BackupModal } from './BackupModal';
 import { UpdateBanner } from './UpdateBanner';
 import { ReadingProgressBar } from './ReadingProgressBar';
+import { InstallGuideModal } from './InstallGuideModal';
 import { useStudy } from '../context/StudyContext';
 import { GlossaryProvider } from '../context/GlossaryContext';
 import { usePwaController } from '../hooks/usePwaController';
@@ -50,6 +51,12 @@ export const Layout: React.FC = () => {
             setMobileSidebarOpen(false);
             setBackupOpen(true);
           }}
+          isInstalled={pwa.isInstalled}
+          hasNativeInstallPrompt={pwa.hasNativeInstallPrompt}
+          onInstallClick={() => {
+            setMobileSidebarOpen(false);
+            void pwa.handleInstallClick();
+          }}
         />
 
         <div className="flex-1 min-w-0 flex flex-col">
@@ -88,6 +95,11 @@ export const Layout: React.FC = () => {
 
         <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
         <BackupModal open={backupOpen} onClose={() => setBackupOpen(false)} />
+        <InstallGuideModal
+          open={pwa.installGuideOpen}
+          platform={pwa.installPlatform}
+          onClose={pwa.closeInstallGuide}
+        />
       </div>
     </GlossaryProvider>
   );

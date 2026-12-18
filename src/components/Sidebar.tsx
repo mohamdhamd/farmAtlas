@@ -10,6 +10,7 @@ import {
   Circle,
   ClipboardList,
   Database,
+  Download,
   Home,
   NotebookPen,
   Sprout,
@@ -24,6 +25,9 @@ interface SidebarProps {
   mobileOpen: boolean;
   onCloseMobile: () => void;
   onOpenBackup: () => void;
+  isInstalled: boolean;
+  hasNativeInstallPrompt: boolean;
+  onInstallClick: () => void;
 }
 
 type SidebarTab = 'index' | 'bookmarks';
@@ -33,6 +37,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   mobileOpen,
   onCloseMobile,
   onOpenBackup,
+  isInstalled,
+  hasNativeInstallPrompt,
+  onInstallClick,
 }) => {
   const location = useLocation();
   const {
@@ -403,7 +410,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
       )}
 
       {/* Sidebar Footer */}
-      <div className="p-2.5 border-t border-hairline shrink-0 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+      <div className="p-2.5 border-t border-hairline shrink-0 space-y-2 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+        {isInstalled ? (
+          <div className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-accent-soft text-accent-ink text-xs font-semibold">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>مثبّت على جهازك</span>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={onInstallClick}
+            className={`w-full flex items-center justify-center gap-2 min-h-11 px-3 rounded-xl text-xs font-semibold whitespace-nowrap transition-transform duration-150 ease-out active:scale-[0.98] ${
+              hasNativeInstallPrompt
+                ? 'bg-accent hover:bg-accent-hover text-white'
+                : 'bg-accent-soft text-accent-ink hover:border-accent border border-emerald-700/20 dark:border-emerald-400/20'
+            }`}
+          >
+            <Download className="w-4 h-4 shrink-0" />
+            <span>تثبيت التطبيق على جهازك</span>
+          </button>
+        )}
+
         <button
           type="button"
           onClick={onOpenBackup}

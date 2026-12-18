@@ -8,34 +8,37 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
+      injectRegister: 'auto',
+      includeAssets: ['icons/*.png', 'favicon.ico'],
       manifest: {
-        name: 'FarmAtlas — أطلس المربي',
+        id: './',
+        name: 'أطلس المربي | FarmAtlas',
         short_name: 'أطلس المربي',
         description:
-          'منصة دراسية ومرجعية أوفلاين لدورات إنتاج الألبان وتغذية الحيوان وإدارة المزارع واقتصادياتها',
-        theme_color: '#065F46',
-        background_color: '#F8F9FA',
-        display: 'standalone',
-        orientation: 'portrait-primary',
-        dir: 'rtl',
+          'المرجع العلمي والعملي الأوفلاين لإنتاج وإدارة الألبان والمزارع',
         lang: 'ar',
+        dir: 'rtl',
         start_url: './',
         scope: './',
+        display: 'standalone',
+        orientation: 'portrait',
+        theme_color: '#065F46',
+        background_color: '#F8F9FA',
         icons: [
           {
-            src: 'pwa-192x192.png',
+            src: './icons/pwa-192x192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: 'pwa-512x512.png',
+            src: './icons/pwa-512x512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: 'pwa-512x512.png',
+            src: './icons/pwa-maskable-512x512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
@@ -43,13 +46,14 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,ttf,json}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json}'],
+        navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/(commons|upload)\.wikimedia\.org\/.*/i,
-            handler: 'StaleWhileRevalidate',
+            handler: 'CacheFirst',
             options: {
               cacheName: 'wikimedia-images-cache',
               expiration: {

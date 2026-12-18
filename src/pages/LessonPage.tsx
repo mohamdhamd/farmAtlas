@@ -21,8 +21,12 @@ import {
   BlockRenderer,
   type BlockBookmarkContext,
 } from '../components/blocks/BlockRenderer';
-import { LessonNotesPanel } from '../components/LessonNotesPanel';
+import {
+  LessonNotesPanel,
+  type NotesFocusRequest,
+} from '../components/LessonNotesPanel';
 import { LessonToc, type TocHeading } from '../components/LessonToc';
+import { SmartSelectionBar } from '../components/SmartSelectionBar';
 
 const HAS_NUMERIC = /[\d٠-٩]/;
 
@@ -31,14 +35,22 @@ export const LessonPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const ctx = getLessonContext(courseId, moduleId, lessonId);
 
-  const { isStudied, toggleStudied, isBookmarked, toggleBookmark, recordVisit } =
-    useStudy();
+  const {
+    isStudied,
+    toggleStudied,
+    isBookmarked,
+    toggleBookmark,
+    getNote,
+    saveNote,
+    recordVisit,
+  } = useStudy();
   const { showToast } = useToast();
 
   const [cheatSheetOnly, setCheatSheetOnly] = useState(false);
   const [recallMode, setRecallMode] = useState(false);
   const [revealedKeys, setRevealedKeys] = useState<Set<string>>(() => new Set());
   const [highlightedBlock, setHighlightedBlock] = useState<number | null>(null);
+  const [notesFocusReq, setNotesFocusReq] = useState<NotesFocusRequest | null>(null);
 
   const targetBlockParam = searchParams.get('block');
 
@@ -120,6 +132,24 @@ export const LessonPage: React.FC = () => {
       setRevealedKeys(new Set(allRecallKeys));
     }
   };
+
+  const handleAppendSelectedNote = useCallback(
+    (formattedMarkdown: string) => {
+      if (!ctx) return;
+      const current = getNote(ctx.lesson.id)?.text.trim() ?? '';
+      const trimmedSnippet = formattedMarkdown.trim();
+      if (!trimmedSnippet) return;
+      const nextText = current
+        ? `${current}\n\n---\n\n${trimmedSnippet}`
+        : trimmedSnippet;
+      saveNote(ctx.lesson.id, nextText);
+    },
+    [ctx, getNote, saveNote]
+  );
+
+  const handleJumpToNotes = useCallback(() => {
+    setNotesFocusReq({ nonce: Date.now(), mode: 'preview' });
+  }, []);
 
   if (!ctx) {
     return (
@@ -408,8 +438,8 @@ export const LessonPage: React.FC = () => {
           </div>
         )}
 
-        {/* Lesson Blocks */}
-        <div className="pt-1">
+        {/* Lesson Blocks (selectable container for SmartSelectionBar) */}
+        <div data-selectable-lesson="true" className="pt-1">
           {visibleBlocks.length === 0 ? (
             <div className="rounded-2xl border border-hairline bg-surface p-8 text-center space-y-3">
               <p className="text-sm text-muted">
@@ -439,7 +469,10 @@ export const LessonPage: React.FC = () => {
           )}
 
           {/* Bottom Studied Completion Bar */}
-          <div className="print:hidden mt-10 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+          <div
+            data-no-selection-bar="true"
+            className="print:hidden mt-10 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-3"
+          >
             <p className="text-sm text-muted max-w-[60ch]">
               {studied
                 ? 'أنجزت هذا الدرس — يمكنك تدوين ملاحظاتك أدناه أو الانتقال للدرس التالي.'
@@ -462,7 +495,10 @@ export const LessonPage: React.FC = () => {
 
         {/* Personal Notes Panel */}
         <div className="print:hidden">
-          <LessonNotesPanel lessonId={lesson.id} />
+          <LessonNotesPanel
+            lessonId={lesson.id}
+            focusRequest={notesFocusReq}
+          />
         </div>
 
         {/* Prev / Next Lesson Navigation */}
@@ -530,6 +566,15 @@ export const LessonPage: React.FC = () => {
 
       {/* Sticky Desktop TOC Rail / Mobile Floating TOC Pill */}
       <LessonToc headings={tocHeadings} />
+
+      {/* Conflict-Free Smart Text Selection Bar */}
+      <SmartSelectionBar
+        courseTitle={course.titleAr}
+        moduleTitle={mod.titleAr}
+        lessonTitle={lesson.titleAr}
+        onAddToNotes={handleAppendSelectedNote}
+        onJumpToNotes={handleJumpToNotes}
+      />
     </div>
   );
 };

@@ -14,17 +14,19 @@ interface RichTextProps {
 type Token =
   | { type: 'text'; value: string }
   | { type: 'bold'; value: string }
+  | { type: 'italic'; value: string }
   | { type: 'code'; value: string }
   | { type: 'math-inline'; value: string }
   | { type: 'math-block'; value: string };
 
 /**
- * Tokenizes inline **bold**, `code`, $$block latex$$, and $inline latex$ safely.
+ * Tokenizes inline **bold**, *italic*, `code`, $$block latex$$, and $inline latex$ safely.
  * Math tokens are isolated first so glossary scanning never touches KaTeX delimiters.
  */
 function tokenize(input: string): Token[] {
   const tokens: Token[] = [];
-  const pattern = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\*\*[^*]+?\*\*|`[^`]+?`)/g;
+  const pattern =
+    /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$|\*\*[^*]+?\*\*|\*[^*\n]+?\*|`[^`]+?`)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
@@ -39,6 +41,8 @@ function tokenize(input: string): Token[] {
       tokens.push({ type: 'math-inline', value: raw.slice(1, -1).trim() });
     } else if (raw.startsWith('**') && raw.endsWith('**')) {
       tokens.push({ type: 'bold', value: raw.slice(2, -2) });
+    } else if (raw.startsWith('*') && raw.endsWith('*')) {
+      tokens.push({ type: 'italic', value: raw.slice(1, -1) });
     } else if (raw.startsWith('`') && raw.endsWith('`')) {
       tokens.push({ type: 'code', value: raw.slice(1, -1) });
     }
@@ -158,6 +162,12 @@ export const RichText: React.FC<RichTextProps> = ({
               <strong key={idx} className="font-semibold text-ink">
                 {renderBoldInner(tok.value, openTerm, `${idx}-`)}
               </strong>
+            );
+          case 'italic':
+            return (
+              <em key={idx} className="italic text-ink">
+                {renderGlossaryPlainText(tok.value, openTerm, `${idx}i-`)}
+              </em>
             );
           case 'code':
             return (

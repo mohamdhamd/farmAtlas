@@ -19,7 +19,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   return (
     <nav
       aria-label="شريط التنقل السريع للجوال"
-      className="print:hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface/95 backdrop-blur-md border-t border-hairline pb-[env(safe-area-inset-bottom)]"
+      className="print:hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-hairline pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-5 gap-2 px-2 py-1">
         <Link

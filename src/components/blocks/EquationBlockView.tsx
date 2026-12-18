@@ -46,7 +46,7 @@ export const EquationBlockView: React.FC<Props> = ({
         <span className="text-sm font-semibold text-ink truncate">
           {block.title ?? 'معادلة حسابية'}
         </span>
-        <div className="flex items-center gap-1 shrink-0 print:hidden">
+        <div data-selection-ignore className="flex items-center gap-1 shrink-0 print:hidden">
           {onToggleBookmark && (
             <button
               type="button"

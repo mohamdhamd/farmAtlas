@@ -1,36 +1,34 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useToast } from '../context/ToastContext';
-
-interface BeforeInstallPromptEvent extends Event {
-  readonly platforms: string[];
-  readonly userChoice: Promise<{
-    outcome: 'accepted' | 'dismissed';
-    platform: string;
-  }>;
-  prompt: () => Promise<void>;
-}
+import { usePwaInstall, type InstallPlatform } from './usePwaInstall';
 
 export interface PwaController {
   isOnline: boolean;
   offlineReady: boolean;
   needRefresh: boolean;
   isCheckingUpdate: boolean;
-  canInstall: boolean;
+  isInstalled: boolean;
+  hasNativeInstallPrompt: boolean;
+  installPlatform: InstallPlatform;
+  installGuideOpen: boolean;
+  openInstallGuide: () => void;
+  closeInstallGuide: () => void;
   checkForUpdates: () => Promise<void>;
   applyUpdate: () => Promise<void>;
   dismissUpdateBanner: () => void;
-  triggerInstall: () => Promise<void>;
+  handleInstallClick: () => Promise<void>;
 }
 
 export function usePwaController(): PwaController {
   const { showToast } = useToast();
+  const install = usePwaInstall();
+
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
   const [isCheckingUpdate, setIsCheckingUpdate] = useState(false);
-  const [deferredPrompt, setDeferredPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
+  const [installGuideOpen, setInstallGuideOpen] = useState(false);
   const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
 
   const {
@@ -62,24 +60,6 @@ export function usePwaController(): PwaController {
       window.removeEventListener('offline', handleOffline);
     };
   }, []);
-
-  useEffect(() => {
-    const handleBeforeInstall = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-    };
-    const handleInstalled = () => {
-      setDeferredPrompt(null);
-      showToast('تم تثبيت تطبيق أطلس المربي بنجاح!', 'success');
-    };
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
-    window.addEventListener('appinstalled', handleInstalled);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
-      window.removeEventListener('appinstalled', handleInstalled);
-    };
-  }, [showToast]);
 
   const applyUpdate = useCallback(async () => {
     try {
@@ -124,8 +104,6 @@ export function usePwaController(): PwaController {
       reg.addEventListener('updatefound', onUpdateFound, { once: true });
 
       await reg.update();
-
-      // Allow a brief moment for updatefound / installing worker state to settle
       await new Promise((resolve) => setTimeout(resolve, 650));
       reg.removeEventListener('updatefound', onUpdateFound);
 
@@ -152,24 +130,30 @@ export function usePwaController(): PwaController {
     setNeedRefresh(false);
   }, [setNeedRefresh]);
 
-  const triggerInstall = useCallback(async () => {
-    if (!deferredPrompt) return;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
+  const handleInstallClick = useCallback(async () => {
+    if (install.isInstalled) return;
+    const outcome = await install.triggerInstall();
     if (outcome === 'accepted') {
-      setDeferredPrompt(null);
+      showToast('تم تثبيت تطبيق أطلس المربي بنجاح!', 'success');
+    } else if (outcome === 'manual') {
+      setInstallGuideOpen(true);
     }
-  }, [deferredPrompt]);
+  }, [install, showToast]);
 
   return {
     isOnline,
     offlineReady,
     needRefresh,
     isCheckingUpdate,
-    canInstall: deferredPrompt !== null,
+    isInstalled: install.isInstalled,
+    hasNativeInstallPrompt: install.hasNativePrompt,
+    installPlatform: install.platform,
+    installGuideOpen,
+    openInstallGuide: () => setInstallGuideOpen(true),
+    closeInstallGuide: () => setInstallGuideOpen(false),
     checkForUpdates,
     applyUpdate,
     dismissUpdateBanner,
-    triggerInstall,
+    handleInstallClick,
   };
 }

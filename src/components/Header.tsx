@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   BookOpenText,
+  CheckCircle2,
   ChevronRight,
   Download,
   Menu,
@@ -92,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({
   const themeMeta = THEME_META[theme];
 
   return (
-    <header className="print:hidden sticky top-0 z-30 h-16 bg-surface/95 backdrop-blur-md border-b border-hairline px-3 sm:px-5 flex items-center justify-between gap-2">
+    <header className="print:hidden sticky top-0 z-30 h-16 bg-surface border-b border-hairline px-3 sm:px-5 flex items-center justify-between gap-2">
       {/* Start: Sidebar Toggle + Breadcrumbs */}
       <div className="flex items-center gap-2 min-w-0 flex-1">
         <button
@@ -179,12 +180,26 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </span>
 
-        {/* Install App Button */}
-        {pwa.canInstall && (
+        {/* Install App Button or Installed Badge */}
+        {pwa.isInstalled ? (
+          <span
+            title="التطبيق مثبّت على جهازك ويعمل أوفلاين"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border border-emerald-700/20 dark:border-emerald-400/20 bg-accent-soft text-accent-ink whitespace-nowrap"
+          >
+            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+            <span>مثبّت على جهازك</span>
+          </span>
+        ) : (
           <button
             type="button"
-            onClick={pwa.triggerInstall}
-            className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-semibold whitespace-nowrap transition-transform duration-150 ease-out active:scale-[0.98]"
+            onClick={pwa.handleInstallClick}
+            title="تثبيت تطبيق أطلس المربي على جهازك"
+            aria-label="تثبيت التطبيق"
+            className={`inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-2.5 sm:px-3 rounded-xl text-xs font-semibold whitespace-nowrap transition-transform duration-150 ease-out active:scale-[0.98] ${
+              pwa.hasNativeInstallPrompt
+                ? 'bg-accent hover:bg-accent-hover text-white'
+                : 'border border-hairline bg-surface hover:border-accent text-ink'
+            }`}
           >
             <Download className="w-4 h-4 shrink-0" />
             <span className="hidden sm:inline">تثبيت التطبيق</span>
